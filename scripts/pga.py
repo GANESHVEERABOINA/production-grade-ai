@@ -93,7 +93,8 @@ def scan(root):
         if not p.exists() or p.stat().st_size > 10_000_000:
             skipped.append(name)
             continue
-        if p.name == ".env" or any(s.search(data) for data in [p.read_bytes()] for s in signatures):
+        data = p.read_bytes()
+        if p.name == ".env" or any(pattern.search(data) for pattern in signatures):
             findings.append(name)
     return {"status": "FAIL" if findings else "NOT VERIFIED" if skipped else "PASS",
             "findings": findings, "unread": skipped}

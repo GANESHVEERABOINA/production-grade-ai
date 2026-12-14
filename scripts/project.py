@@ -30,6 +30,8 @@ def inventory(root):
                          and not (here / d).is_symlink())
         names = {name for name in files if not (here / name).is_symlink()}
         stack = {MARKERS[n] for n in names & MARKERS.keys()}
+        if any(n.endswith((".html", ".htm")) for n in names):
+            stack.add("HTML")
         if any(n.endswith((".csproj", ".fsproj", ".sln")) for n in names):
             stack.add(".NET")
         commands = []
@@ -98,11 +100,14 @@ def sources():
 
 
 def install(root, apply=False):
+    if not (ROOT / ".agents/skills").is_dir():
+        raise ValueError("initialize from the full framework checkout")
     if root == ROOT or ROOT in root.parents or root in ROOT.parents:
         raise ValueError("use an independent project directory outside the framework")
     state = safe_file(root, f"{HOME}/installation.json")
     prior = json.loads(state.read_bytes()) if state.exists() else {}
-    if not isinstance(prior, dict) or not isinstance(prior.get("files", {}), dict):
+    if not isinstance(prior, dict) or not isinstance(prior.get("files", {}), dict) or (
+            state.exists() and (set(prior) != {"version", "files"} or not prior["files"])):
         raise ValueError("invalid installation metadata")
     plan, tracked = {}, {}
     for relative in sources():
@@ -131,8 +136,6 @@ def install(root, apply=False):
         plan[agents] = content + (b"\n\n" if content else b"") + instruction + b"\n"
     record = {"version": (ROOT / "VERSION").read_text().strip(), "files": tracked}
     if record != prior:
-        if state.exists() and not prior:
-            raise ValueError("unmanaged installation metadata")
         plan[state] = (json.dumps(record, sort_keys=True, indent=2) + "\n").encode()
     if apply:
         for path, data in plan.items():

@@ -1,0 +1,13 @@
+# Operations and recovery
+
+Use only the deployment model the product needs. Confirm ownership before changing infrastructure. A handover can describe prerequisites without editing managed resources.
+
+1. Document supported runtimes, configuration schema, required environment variables, secret owners, dependencies and public paths. Validate configuration at startup and fail safely. Keep examples free of credentials.
+2. Build once from pinned inputs. CI should run lint, type checks, tests, scans, build, accessibility and relevant browser checks in isolated jobs. Use read-only permissions by default. Pin actions by reviewed digest. Never give an untrusted pull request deployment secrets. Preserve redacted evidence against an immutable artifact and review provenance, signatures and SBOM where required.
+3. For containers, use minimal patched bases pinned by digest, multi-stage builds, non-root users, a read-only filesystem where possible and bounded resources. Exclude secrets from contexts and layers. Scan the final image and document the upgrade owner.
+4. If Kubernetes and Helm already fit, review values schemas, rendered manifests, service accounts, pod security, network policy, resource requests and limits, probes and disruption budgets. Keep credentials outside values files. Verify rollout, compatibility and rollback for chart and application changes together.
+5. Define liveness for process health and readiness for serving traffic. Fail readiness before draining. Exercise dependency loss, bounded shutdown and worker retries. For static delivery verify cache busting, route fallback, TLS and invalidation.
+6. Name an operator, release window, canary population and abort thresholds. Compare error rate, latency, saturation and business outcomes to baseline. Ship to staging first. Verify critical user paths, role restrictions and migrations, then increase traffic in controlled steps.
+7. Correlate sanitized structured logs, metrics and sampled traces. Limit cardinality and retention. Define measurable service objectives, actionable burn-rate alerts, escalation owner and runbook URL. Include payment reconciliation and queue backlog where relevant.
+8. Record a known-good artifact and configuration. Stop rollout on integrity or security failure. Restore traffic to the previous compatible version, reconcile in-flight jobs and verify recovery. Use forward fixes or an approved tested restore for irreversible data changes. Test encrypted backups against explicit recovery time and recovery point objectives.
+9. Keep service topology, ownership, dependency versions, deployment commands, dashboard links, restore procedure, incident contacts and post-deploy checks current in [the deployment runbook](../templates/deployment.md).

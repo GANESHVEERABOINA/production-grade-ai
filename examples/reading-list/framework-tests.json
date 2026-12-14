@@ -1,0 +1,9 @@
+{
+  "gate": "tests",
+  "status": "PASS",
+  "revision": "0942576a52ded7a63358a0dd8f00a90872a7c2fd",
+  "finished_utc": "2026-12-14T03:39:55.193049+00:00",
+  "exit_code": 0,
+  "duration_seconds": 0.894,
+  "clean_candidate": true
+}

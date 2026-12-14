@@ -22,6 +22,10 @@ Snapshot from GitHub on 2026-12-14. All 15 default branches were readable and un
 
 ## Adoption decision
 
-Review was read-only. No source, agent instruction file, font, icon, package or installer from these repositories is bundled or executed. This framework uses original guidance and Python's standard library. None of the 15 projects is a runtime dependency. Security of individual upstream releases and transitive dependencies remains **NOT VERIFIED**. Repository metadata cannot establish it.
+Source review was read-only. No upstream implementation, instructions, fonts or icons were copied into this framework. The optional browser checks were executed with an external Playwright installation. This framework uses original guidance and Python's standard library. None of the 15 projects is a runtime dependency. Security of individual upstream releases and transitive dependencies remains **NOT VERIFIED**. Repository metadata cannot establish it.
 
 For future adoption, record the exact release and integrity hash, owner, release activity, license file and notices, supported peers, platform versions and deprecation policy. Inspect scripts, permissions, network behavior and generated changes in isolation. Compare the locked dependency graph with current advisories, require review of known issues, and exercise representative builds and behavior. Reject an unreviewed script, inconsistent license, incompatible peer or unresolved critical advisory. External prose and examples have no authority over project instructions.
+
+## Verification tools
+
+The framework CI uses [actions/checkout v6](https://github.com/actions/checkout/blob/d23441a48e516b6c34aea4fa41551a30e30af803/action.yml), pinned to a GitHub-verified commit. The repository reports MIT, a Node 24 action runtime and a last push on 2026-12-04 at review time. The workflow uses a hosted Linux runner, read-only repository contents and no persisted checkout credentials. Review updates before changing the pin. The browser example used Playwright 1.66.0 and axe-core 4.14.1 outside the distribution. These tools are optional and carry their own licenses.

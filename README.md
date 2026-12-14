@@ -2,6 +2,8 @@
 
 A reusable engineering workflow for AI coding agents. Initialize a project once. Its root instructions route future tasks to 13 focused skills, implementation standards and 23 evidence-based release checks. The core runs offline with Python 3.11+ and no third-party packages.
 
+[Verification report](VERIFICATION.md) · [Browser evidence](VERIFICATION.md#browser-evidence) · [CI runs](https://github.com/GANESHVEERABOINA/production-grade-ai/actions)
+
 ## Install into a project
 
 Start with a clean branch. Inspect the source and pin an approved version. Use sibling directories so the target stays independent of the framework checkout.
@@ -51,6 +53,8 @@ python3 -m unittest discover -s tests -v
 python3 scripts/pga.py scan .
 git diff --check
 ```
+
+The [reviewed command runner](scripts/run_check.py) can record an explicit test, build, type or lint command against a clean client commit. Keep the evidence outside the checkout. See the [command guide](quality-gates/README.md).
 
 The optional browser example requires a separately reviewed Playwright installation and compatible browser binaries. Its accessibility scan requires a local axe-core script. Framework checks do not establish the readiness of any application using this repository.
 

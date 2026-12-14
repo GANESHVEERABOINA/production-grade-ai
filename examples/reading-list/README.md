@@ -15,7 +15,7 @@ python3 -m http.server 8099 --bind 127.0.0.1 --directory ../reading-list
 
 The last initialization should return no changes. Open http://127.0.0.1:8099/templates/page.html and verify that changing Topic updates the result count. Stop the local server when done. Only serve this disposable example directory without confidential files.
 
-With a reviewed Playwright installation resolvable from this framework, run the following from a second terminal. Use a trusted local axe-core file through AXE_PATH for the optional accessibility scan. Set CHROMIUM_PATH only if using an existing compatible Chromium.
+With a reviewed Playwright installation resolvable from this framework, run the following from a second terminal. Use a trusted local axe-core file through AXE_PATH for the optional accessibility scan. For an existing compatible engine, set CHROMIUM_PATH, FIREFOX_PATH or WEBKIT_PATH to its trusted Playwright-compatible executable.
 
 ```sh
 node templates/browser-check.mjs http://127.0.0.1:8099/templates/page.html

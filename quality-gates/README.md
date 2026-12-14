@@ -21,3 +21,15 @@ Use a clean immutable candidate. Create a fresh report per revision and save the
 4. Review the underlying evidence and record your decision. Scope is a reviewer assertion. Protect evidence and gate configuration against edits by the candidate. Use an approved checkout of the framework in sensitive CI. This local tool provides no signing service.
 
 The scanner checks working files known to Git for a few key formats and committed .env files. It prints paths only. Untracked files, history, external artifacts and obfuscated values need a dedicated reviewed scanner. The budget command accepts a JSON object with numeric values using keys from `budgets.json`. Missing default metrics remain NOT VERIFIED. For a different application profile use an approved, version-controlled copy of the budget file and explain exclusions. Never substitute zeros for missing measurements.
+
+## Running a reviewed project check
+
+The optional command runner accepts lint, types, tests or build and a direct argument vector. It never selects commands from manifests. Review dependencies, hooks and the exact command first. Use a trusted, clean local Git checkout and a separate evidence directory. For example, for a reviewed npm test script use the command below.
+
+```sh
+python3 scripts/run_check.py ../my-project tests .local-reports/tests.json -- npm test
+```
+
+The process runs with your current permissions and environment. Use an isolated environment with no production credentials. Terminal output remains visible. The artifact records the candidate revision, exit status, elapsed time and final worktree check without copying command arguments or output. Give each execution a fresh filename. A failed command or dirty checkout blocks the result. Timeouts and launch errors return NOT VERIFIED.
+
+Inspect what actually ran and the complete logs. Only after confirming coverage, add your note to the printed result and place it under the matching gate in the report. Preserve the command kind. A zero exit alone cannot substantiate test coverage. Keep a sanitized log or CI link with your review. The report evaluator checks command artifacts against their gate and revision.

@@ -13,8 +13,8 @@ await mkdir(folder, { recursive: true });
 const engine = process.env.ENGINE || 'chromium';
 const choice = new Map(Object.entries({ chromium, firefox, webkit })).get(engine);
 assert.ok(choice, 'Unknown browser engine');
-const browser = await choice.launch(engine === 'chromium' && process.env.CHROMIUM_PATH
-  ? { executablePath: process.env.CHROMIUM_PATH } : {});
+const executablePath = process.env[engine.toUpperCase() + '_PATH'];
+const browser = await choice.launch(executablePath ? { executablePath } : {});
 try {
   for (const width of [320, 390, 768, 1024, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 },

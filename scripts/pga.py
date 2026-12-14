@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Keep initialized client checkouts clean even without a Python gitignore.
+sys.dont_write_bytecode = True
 from project import ROOT, digest, install, inventory, safe_file
 
 GATES = json.loads((ROOT / "quality-gates/gates.json").read_text())
@@ -18,13 +20,22 @@ def initial(revision):
             "results": {g["id"]: {"status": "NOT VERIFIED", "note": ""} for g in GATES}}
 
 
-def proof(base, item):
+def proof(base, item, key):
     filename = item.get("file")
     if not isinstance(filename, str) or not filename:
         return False
     file = safe_file(base, filename)
-    return file.is_file() and 0 < file.stat().st_size <= 10_000_000 and (
-        digest(file.read_bytes()) == item.get("sha256"))
+    if not file.is_file() or not 0 < file.stat().st_size <= 10_000_000:
+        return False
+    data = file.read_bytes()
+    if digest(data) != item.get("sha256"):
+        return False
+    if item.get("kind") == "command":
+        log = json.loads(data, object_pairs_hook=unique_keys)
+        return (isinstance(log, dict) and log.get("gate") == key
+                and log.get("status") == "PASS" and log.get("exit_code") == 0
+                and log.get("clean_candidate") is True and log.get("revision") == item["revision"])
+    return item.get("kind", "manual") == "manual"
 
 
 def evaluate(data, base, revision):
@@ -54,7 +65,7 @@ def evaluate(data, base, revision):
             if applicable is not False:
                 status = "NOT VERIFIED"
         elif status == "PASS":
-            if row.get("revision") != revision or not proof(base, row):
+            if row.get("revision") != revision or not proof(base, row, key):
                 status = "NOT VERIFIED"
         output[key] = status
     return output

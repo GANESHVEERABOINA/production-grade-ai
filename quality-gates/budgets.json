@@ -1,0 +1,12 @@
+{
+  "lcp_p75_ms": 2500,
+  "inp_p75_ms": 200,
+  "cls_p75": 0.1,
+  "initial_js_gzip_kib": 170,
+  "initial_css_gzip_kib": 50,
+  "hero_image_kib": 250,
+  "api_read_p95_ms": 300,
+  "api_write_p95_ms": 500,
+  "query_p95_ms": 50,
+  "server_error_percent": 0.1
+}

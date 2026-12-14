@@ -1,0 +1,117 @@
+[
+  {
+    "id": "navigation",
+    "criterion": "Every intended route, deep link, back path and keyboard destination works.",
+    "applies": "web"
+  },
+  {
+    "id": "actions",
+    "criterion": "Every visible action has tested behavior, loading and recovery.",
+    "applies": "web"
+  },
+  {
+    "id": "completeness",
+    "criterion": "No placeholder flows, test identities or unfinished paths ship.",
+    "applies": "always"
+  },
+  {
+    "id": "theme",
+    "criterion": "Brand, theme variants, spacing and semantic states agree across surfaces.",
+    "applies": "web"
+  },
+  {
+    "id": "typography-icons",
+    "criterion": "Approved fonts, fallbacks, sizes and accessible icon names match the design.",
+    "applies": "web"
+  },
+  {
+    "id": "responsive",
+    "criterion": "No clipped actions, unexpected overflow or inaccessible controls at required sizes and zoom.",
+    "applies": "web"
+  },
+  {
+    "id": "accessibility",
+    "criterion": "WCAG 2.2 AA review includes keyboard, screen reader, contrast, reflow and automation.",
+    "applies": "web"
+  },
+  {
+    "id": "authentication",
+    "criterion": "Real sign-in, session rotation, logout, expiry and recovery work for required identities.",
+    "applies": "identity"
+  },
+  {
+    "id": "authorization",
+    "criterion": "Server checks role, tenant and object rights. Denied cases cannot change data.",
+    "applies": "identity"
+  },
+  {
+    "id": "secrets",
+    "criterion": "Reviewed source, history, build artifacts and logs contain no exposed credentials.",
+    "applies": "always"
+  },
+  {
+    "id": "build",
+    "criterion": "Production build or packaging succeeds from a clean locked install.",
+    "applies": "packaged"
+  },
+  {
+    "id": "lint",
+    "criterion": "Project lint and formatting checks pass.",
+    "applies": "always"
+  },
+  {
+    "id": "types",
+    "criterion": "Type checks or compiler diagnostics pass.",
+    "applies": "typed"
+  },
+  {
+    "id": "tests",
+    "criterion": "Required unit, integration, negative and regression suites pass without skipped required cases.",
+    "applies": "always"
+  },
+  {
+    "id": "security",
+    "criterion": "Threat review and applicable ASVS checks completed. Critical findings resolved.",
+    "applies": "always"
+  },
+  {
+    "id": "dependencies",
+    "criterion": "Locked dependencies, licenses and advisories reviewed. No unresolved critical risk.",
+    "applies": "dependencies"
+  },
+  {
+    "id": "deployment",
+    "criterion": "Document reproducible setup, configuration, rollout, smoke checks, monitoring and rollback.",
+    "applies": "always"
+  },
+  {
+    "id": "integrity",
+    "criterion": "Constraints, concurrency, migrations, retries and restore tested on disposable data.",
+    "applies": "stateful"
+  },
+  {
+    "id": "performance",
+    "criterion": "Representative measurements meet reviewed budgets for each affected path.",
+    "applies": "always"
+  },
+  {
+    "id": "browser",
+    "criterion": "Target engines, real user paths and reviewed visual comparisons pass.",
+    "applies": "web"
+  },
+  {
+    "id": "operations",
+    "criterion": "Health, alerts, recovery and rollback demonstrated in a suitable environment.",
+    "applies": "service"
+  },
+  {
+    "id": "payments",
+    "criterion": "Server totals, signature checks, idempotency, failed payments and reconciliation verified.",
+    "applies": "payments"
+  },
+  {
+    "id": "review",
+    "criterion": "Independent review covers affected boundaries, accessibility, evidence and remaining risk.",
+    "applies": "always"
+  }
+]
